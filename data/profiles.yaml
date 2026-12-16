@@ -1,0 +1,156 @@
+# Perfiles clínicos para generar pacientes sintéticos.
+#
+# - ref:             rango de referencia del examen (lo normal)
+# - rango_paciente:  rango del que se sortea el valor del paciente con este perfil
+# - cambio:          ajuste posterior de dosis (genera la "trampa" de medicación que
+#                    cambia en el tiempo); prob = probabilidad de que ocurra
+#
+# Son datos ilustrativos para un proyecto de portafolio, NO guía clínica.
+
+perfiles:
+  - id: dm2
+    etiqueta: Diabetes mellitus tipo 2
+    diagnosticos: ["Diabetes mellitus tipo 2", "Dislipidemia"]
+    edad: [45, 78]
+    sexo: null
+    motivo_control: "Control de diabetes mellitus tipo 2"
+    prob_hospitalizacion: 0.20
+    motivo_hospitalizacion: "descompensación hiperglucémica"
+    medicamentos:
+      - nombre: Metformina
+        dosis: "850 mg"
+        frecuencia: "cada 12 horas"
+        indicacion: "Diabetes mellitus tipo 2"
+        cambio: {dosis: "1000 mg", prob: 0.70}
+      - nombre: Atorvastatina
+        dosis: "20 mg"
+        frecuencia: "cada 24 horas, en la noche"
+        indicacion: "Dislipidemia"
+        cambio: {dosis: "40 mg", prob: 0.30}
+    examenes:
+      - {nombre: "Hemoglobina glicosilada (HbA1c)", unidad: "%", ref: [4.0, 5.6], rango_paciente: [7.0, 9.8], decimales: 1}
+      - {nombre: "Glicemia en ayunas", unidad: "mg/dL", ref: [70, 99], rango_paciente: [130, 220], decimales: 0}
+      - {nombre: "Colesterol LDL", unidad: "mg/dL", ref: [0, 130], rango_paciente: [110, 180], decimales: 0}
+
+  - id: hta
+    etiqueta: Hipertensión arterial
+    diagnosticos: ["Hipertensión arterial esencial"]
+    edad: [40, 80]
+    sexo: null
+    motivo_control: "Control de hipertensión arterial"
+    prob_hospitalizacion: 0.08
+    motivo_hospitalizacion: "crisis hipertensiva"
+    medicamentos:
+      - nombre: Losartán
+        dosis: "50 mg"
+        frecuencia: "cada 24 horas"
+        indicacion: "Hipertensión arterial"
+        cambio: {dosis: "100 mg", prob: 0.60}
+      - nombre: Hidroclorotiazida
+        dosis: "25 mg"
+        frecuencia: "cada 24 horas, en la mañana"
+        indicacion: "Hipertensión arterial"
+    examenes:
+      - {nombre: "Creatinina", unidad: "mg/dL", ref: [0.6, 1.2], rango_paciente: [0.8, 1.3], decimales: 2}
+      - {nombre: "Potasio", unidad: "mEq/L", ref: [3.5, 5.1], rango_paciente: [3.6, 4.9], decimales: 1}
+      - {nombre: "Colesterol LDL", unidad: "mg/dL", ref: [0, 130], rango_paciente: [100, 160], decimales: 0}
+
+  - id: asma
+    etiqueta: Asma bronquial
+    diagnosticos: ["Asma bronquial persistente moderada"]
+    edad: [18, 60]
+    sexo: null
+    motivo_control: "Control de asma bronquial"
+    prob_hospitalizacion: 0.25
+    motivo_hospitalizacion: "crisis asmática severa"
+    medicamentos:
+      - nombre: "Budesonida/Formoterol"
+        dosis: "160/4,5 mcg"
+        frecuencia: "2 inhalaciones cada 12 horas"
+        indicacion: "Asma bronquial (tratamiento de mantención)"
+        cambio: {dosis: "320/9 mcg", frecuencia: "1 inhalación cada 12 horas", prob: 0.50}
+      - nombre: Salbutamol
+        dosis: "100 mcg"
+        frecuencia: "2 inhalaciones según necesidad (SOS)"
+        indicacion: "Asma bronquial (rescate)"
+    examenes:
+      - {nombre: "IgE total", unidad: "UI/mL", ref: [0, 100], rango_paciente: [150, 600], decimales: 0}
+      - {nombre: "Eosinófilos", unidad: "%", ref: [1, 4], rango_paciente: [3.5, 8], decimales: 1}
+
+  - id: hipotiroidismo
+    etiqueta: Hipotiroidismo
+    diagnosticos: ["Hipotiroidismo primario"]
+    edad: [25, 75]
+    sexo: null
+    motivo_control: "Control de hipotiroidismo"
+    prob_hospitalizacion: 0.0
+    motivo_hospitalizacion: ""
+    medicamentos:
+      - nombre: Levotiroxina
+        dosis: "50 mcg"
+        frecuencia: "cada 24 horas, en ayunas"
+        indicacion: "Hipotiroidismo primario"
+        cambio: {dosis: "75 mcg", prob: 0.80}
+    examenes:
+      - {nombre: "TSH", unidad: "mUI/L", ref: [0.4, 4.0], rango_paciente: [5.0, 14.0], decimales: 2}
+      - {nombre: "T4 libre", unidad: "ng/dL", ref: [0.8, 1.8], rango_paciente: [0.4, 0.79], decimales: 2}
+
+  - id: erc
+    etiqueta: Enfermedad renal crónica
+    diagnosticos: ["Enfermedad renal crónica etapa 3", "Hipertensión arterial"]
+    edad: [55, 85]
+    sexo: null
+    motivo_control: "Control de enfermedad renal crónica"
+    prob_hospitalizacion: 0.20
+    motivo_hospitalizacion: "descompensación de enfermedad renal crónica"
+    medicamentos:
+      - nombre: Enalapril
+        dosis: "10 mg"
+        frecuencia: "cada 12 horas"
+        indicacion: "Hipertensión arterial y protección renal"
+      - nombre: Furosemida
+        dosis: "40 mg"
+        frecuencia: "cada 24 horas, en la mañana"
+        indicacion: "Control de volumen"
+        cambio: {dosis: "80 mg", prob: 0.50}
+    examenes:
+      - {nombre: "Creatinina", unidad: "mg/dL", ref: [0.6, 1.2], rango_paciente: [1.8, 3.2], decimales: 2}
+      - {nombre: "Velocidad de filtración glomerular estimada", unidad: "mL/min/1,73 m²", ref: [90, 120], rango_paciente: [30, 55], decimales: 0}
+      - {nombre: "Hemoglobina", unidad: "g/dL", ref: [12.0, 16.0], rango_paciente: [9.5, 11.5], decimales: 1}
+      - {nombre: "Potasio", unidad: "mEq/L", ref: [3.5, 5.1], rango_paciente: [4.8, 5.9], decimales: 1}
+
+  - id: sano
+    etiqueta: Control de salud preventivo
+    diagnosticos: []
+    edad: [20, 55]
+    sexo: null
+    motivo_control: "Control de salud preventivo, sin patologías crónicas conocidas"
+    prob_hospitalizacion: 0.0
+    motivo_hospitalizacion: ""
+    medicamentos: []
+    examenes:
+      - {nombre: "Glicemia en ayunas", unidad: "mg/dL", ref: [70, 99], rango_paciente: [75, 95], decimales: 0}
+      - {nombre: "Colesterol total", unidad: "mg/dL", ref: [0, 200], rango_paciente: [150, 190], decimales: 0}
+      - {nombre: "Hemoglobina", unidad: "g/dL", ref: [12.0, 16.0], rango_paciente: [12.5, 15.5], decimales: 1}
+
+  - id: embarazo
+    etiqueta: Embarazo en control
+    diagnosticos: ["Embarazo fisiológico en control"]
+    edad: [20, 38]
+    sexo: F
+    motivo_control: "Control prenatal"
+    prob_hospitalizacion: 0.05
+    motivo_hospitalizacion: "amenaza de parto prematuro"
+    medicamentos:
+      - nombre: "Ácido fólico"
+        dosis: "5 mg"
+        frecuencia: "cada 24 horas"
+        indicacion: "Suplementación en el embarazo"
+      - nombre: "Sulfato ferroso"
+        dosis: "100 mg"
+        frecuencia: "cada 24 horas"
+        indicacion: "Anemia leve del embarazo"
+        cambio: {dosis: "200 mg", prob: 0.50}
+    examenes:
+      - {nombre: "Hemoglobina", unidad: "g/dL", ref: [11.0, 14.0], rango_paciente: [10.0, 12.5], decimales: 1}
+      - {nombre: "Glicemia en ayunas", unidad: "mg/dL", ref: [70, 92], rango_paciente: [75, 100], decimales: 0}
