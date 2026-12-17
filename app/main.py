@@ -81,7 +81,7 @@ def query_rag(payload: QueryRequest) -> dict[str, Any]:
         )
         for h in hits
     ]
-    salida = generar_respuesta_mock(payload.pregunta, resultados)
+    salida = generar_respuesta(payload.pregunta, resultados)
     return QueryResponse(
         consulta=salida.consulta,
         respuesta=salida.respuesta,
