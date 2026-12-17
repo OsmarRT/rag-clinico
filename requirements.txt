@@ -3,3 +3,4 @@ faker>=24.0
 pyyaml>=6.0
 pytest>=8.0
 reportlab>=4.0
+pypdf
