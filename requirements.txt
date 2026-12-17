@@ -8,3 +8,6 @@ numpy
 sentence-transformers
 python-dotenv
 "psycopg[binary]"
+fastapi 
+uvicorn
+requests
