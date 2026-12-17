@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -13,10 +14,10 @@ from app.db import buscar_en_pgvector, upsert_chunks
 from app.ingestion.chunker import chunkear_documentos
 from app.ingestion.embedder import EmbedderLocal, indexar_en_memoria
 from app.ingestion.loader import cargar_documentos
-from app.rag.generator import generar_respuesta_mock
+from app.rag.generator import generar_respuesta
 from app.rag.retriever import ResultadoRecuperacion
 
-load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
+
 
 app = FastAPI(
     title="RAG Clínico Sintético — API",
