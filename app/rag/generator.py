@@ -6,6 +6,7 @@ from typing import Any
 from app.rag.retriever import ResultadoRecuperacion
 
 import os
+import requests
 
 
 
