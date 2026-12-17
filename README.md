@@ -30,27 +30,27 @@ Todos los GIFs de demostración se encuentran en `docs/`:
 ### 1. Ingreso de consulta con `top_k` y `paciente_id` en FastAPI
 Se escribe la consulta en la interfaz interactiva de FastAPI especificando `top_k` y el identificador del paciente antes de ejecutar `POST /query`.
 
-![Ingreso de consulta con top_k y paciente_id en FastAPI](docs/video%201.gif)
+![Ingreso de consulta con top_k y paciente_id en FastAPI](docs/gifs/video%201.gif)
 
 ### 2. Resultado de la consulta con respuesta y fuentes
 Se observa la respuesta generada con su cita de folio y fecha, el modo utilizado y el detalle de los fragmentos recuperados (`fuentes`) con sus respectivos *scores*.
 
-![Resultado de la consulta en FastAPI](docs/video%202.gif)
+![Resultado de la consulta en FastAPI](docs/gifs/video%202.gif)
 
 ### 3. Corroboración en los documentos PDF sintéticos
 Se abren y muestran los documentos PDF *mock* referenciados por la respuesta para comprobar que los datos, dosis o fechas coinciden con la fuente original.
 
-![Documentos PDF sintéticos que corroboran la respuesta](docs/video%203.gif)
+![Documentos PDF sintéticos que corroboran la respuesta](docs/gifs/video%203.gif)
 
 ### 4. Consulta sin `paciente_id`
 Se ejecuta una pregunta sin filtrar por `paciente_id` para revisar cómo responde el sistema cuando no se acota el identificador del paciente.
 
-![Consulta sin paciente_id](docs/video%204.gif)
+![Consulta sin paciente_id](docs/gifs/video%204.gif)
 
 ### 5. Consulta fuera de dominio (*off-topic*) con `paciente_id`
 Se realiza una pregunta ajena al contexto clínico incluyendo un `paciente_id`, mostrando cómo se comporta el sistema ante consultas sin evidencia clínica relevante.
 
-![Consulta off-topic con paciente_id](docs/video%205.gif)
+![Consulta off-topic con paciente_id](docs/gifs/video%205.gif)
 
 ---
 
