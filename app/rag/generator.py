@@ -5,6 +5,9 @@ from typing import Any
 
 from app.rag.retriever import ResultadoRecuperacion
 
+import os
+
+
 
 SYSTEM_PROMPT_CLINICO = """Eres un asistente técnico de apoyo a la revisión de documentación clínica sintética.
 Reglas estrictas:
@@ -15,6 +18,10 @@ Reglas estrictas:
 5. Cita siempre tus fuentes al final de cada dato relevante usando el formato: [Folio: <folio> | Fecha: <fecha>].
 6. Recuerda brevemente que los datos son sintéticos y no constituyen indicación médica real.
 """
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+MODELO_OPENROUTER_DEFAULT = "openrouter/free"
+
+model = os.getenv("OPENROUTER_MODEL", MODELO_OPENROUTER_DEFAULT).strip() or MODELO_OPENROUTER_DEFAULT
 
 
 @dataclass
@@ -114,6 +121,80 @@ def generar_respuesta_mock(
         modo="mock_sin_llm",
     )
 
+def generar_respuesta_openrouter(
+    consulta: str,
+    resultados: list[ResultadoRecuperacion],
+    api_key: str,
+    model: str = MODELO_OPENROUTER_DEFAULT,
+    timeout: int = 30,
+) -> RespuestaRAG:
+    """Llama a OpenRouter para redactar la respuesta basada en el contexto."""
+    prompt = construir_prompt(consulta, resultados)
+    fuentes = extraer_fuentes(resultados)
+    contexto = formatear_contexto(resultados)
+
+    payload = {
+        "model": model,
+        "temperature": 0.2,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT_CLINICO},
+            {
+                "role": "user",
+                "content": f"CONTEXTO RECUPERADO:\n{contexto}\n\nPREGUNTA:\n{consulta}",
+            },
+        ],
+    }
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+
+    resp = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=timeout)
+    resp.raise_for_status()
+    data = resp.json()
+
+    contenido = (
+        data.get("choices", [{}])[0]
+        .get("message", {})
+        .get("content", "")
+        .strip()
+    )
+    if not contenido:
+        raise ValueError("OpenRouter devolvió una respuesta vacía.")
+
+    return RespuestaRAG(
+        consulta=consulta,
+        respuesta=contenido,
+        fuentes=fuentes,
+        prompt_usado=prompt,
+        modo=f"openrouter:{model}",
+    )
+
+
+def generar_respuesta(
+    consulta: str,
+    resultados: list[ResultadoRecuperacion],
+) -> RespuestaRAG:
+    """Usa OpenRouter si hay API key configurada; si no, usa el modo mock."""
+    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    model = os.getenv("OPENROUTER_MODEL", MODELO_OPENROUTER_DEFAULT).strip() or MODELO_OPENROUTER_DEFAULT
+
+    if not api_key:
+        return generar_respuesta_mock(consulta, resultados)
+
+    try:
+        return generar_respuesta_openrouter(
+            consulta=consulta,
+            resultados=resultados,
+            api_key=api_key,
+            model=model,
+        )
+    except Exception as exc:
+        mock = generar_respuesta_mock(consulta, resultados)
+        mock.respuesta = f"[Aviso: fallback a mock por error en OpenRouter: {exc}]\n\n{mock.respuesta}"
+        return mock
+
 
 if __name__ == "__main__":
     # Prueba rápida usando Supabase (pgvector)
@@ -121,7 +202,7 @@ if __name__ == "__main__":
     from app.ingestion.embedder import EmbedderLocal
 
     embedder = EmbedderLocal()
-    consulta = "¿Cuál es el ajuste o dosis de Atorvastatina?"
+    consulta = "¿Cuál es el ajuste o dosis de Atorvastatina? y en qué fecha ocurrió?"
     q_vec = embedder.embed_consulta(consulta)
 
     hits = buscar_en_pgvector(q_vec, top_k=3, paciente_id="P-002", tipo_doc="evolucion")
@@ -141,8 +222,6 @@ if __name__ == "__main__":
         for h in hits
     ]
 
-    salida = generar_respuesta_mock(consulta, resultados)
+    salida = generar_respuesta(consulta, resultados)
     print(f"=== MODO: {salida.modo} ===")
     print(salida.respuesta)
-    print("\n=== PROMPT LISTO PARA EL LLM (primeros 600 chars) ===")
-    print(salida.prompt_usado[:600] + "...")
