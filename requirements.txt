@@ -7,7 +7,7 @@ pypdf
 numpy
 sentence-transformers
 python-dotenv
-"psycopg[binary]"
+psycopg[binary]
 fastapi 
 uvicorn
 requests
