@@ -4,3 +4,7 @@ pyyaml>=6.0
 pytest>=8.0
 reportlab>=4.0
 pypdf
+numpy
+sentence-transformers
+python-dotenv
+"psycopg[binary]"
